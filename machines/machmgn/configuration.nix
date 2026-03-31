@@ -11,6 +11,7 @@ in
     ./wireguard.nix
     ../../modules/flakes.nix
     ../../modules/packages.nix
+    ../../modules/rns.nix
     usermod
   ];
 
@@ -41,6 +42,16 @@ in
       PasswordAuthentication = false;
     };
   };
+
+  services.rns = {
+    enable = true;
+    rns-pkg = pkgs.unstable.python3Packages.rns;
+    lxmd-pkg = pkgs.unstable.python3Packages.lxmf;
+  };
+
+  users.users.eike.packages = with pkgs.unstable; [
+    python3Packages.pipx python3Packages.nomadnet
+  ];
 
   environment.systemPackages = [ pkgs.noip pkgs.tcpdump ];
 
