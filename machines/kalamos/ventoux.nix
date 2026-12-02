@@ -23,32 +23,23 @@ in
     file = ../../secrets/ventouxdemo-serversecret.age;
     owner = "ventouxdemo";
   };
-  age.secrets."ventouxdemo-pg" = {
-    file = ../../secrets/ventouxdemo-pg.age;
-    owner = "ventouxdemo";
+  age.secrets."ventoux-serversecret" = {
+    file = ../../secrets/ventoux-serversecret.age;
+    owner = "ventoux";
   };
 
-  services.ventouxdemo =
-    let
-      ventouxpkg = pkgs.ventoux.overrideAttrs (final: prev: {
-        src = pkgs.fetchurl {
-          url = "http://eknet.org/pkgs/ventoux-0.3.0-36-165c438.zip";
-          sha256 = "sha256-fAHPrMNbYDs4VB4wDgsS7+g/CyXY3urVLCB7eJ75+74=";
-        };
-      });
-    in
-    {
+  services.ventouxdemo = {
     enable = true;
-    package = ventouxpkg;
     user = "ventouxdemo";
+    createDb = true;
+    openFirewall = true;
     settings = {
       VENTOUX_BIND_HOST = "0.0.0.0";
       VENTOUX_BIND_PORT = "8181";
       VENTOUX_TASKS_RUNNER_ID = "main-runner";
 
-      VENTOUX_POSTGRES_DATABASE = "ventouxdemo";
-      VENTOUX_POSTGRES_USER = "ventouxdemo";
-      VENTOUX_POSTGRES_PASSWORD_FILE = config.age.secrets."ventouxdemo-pg".path;
+      VENTOUX_ACTPUB_ACTOR_LOOKUP_REQUIRE_SIGNATURE = "true";
+
       VENTOUX_SERVER_SECRET_FILE = config.age.secrets."ventouxdemo-serversecret".path;
       VENTOUX_BASE_URI = "https://demo.ventoux.fit";
       VENTOUX_WEBAPP_NAME = "Ventoux Demo";
@@ -61,7 +52,7 @@ in
       VENTOUX_LOGGING_LEVELS_VENTOUX = "Debug";
       VENTOUX_SIGNUP_MODE = "open";
       VENTOUX_FEDERATION_ENABLED = "true";
-      VENTOUX_WEBAPP_GRAVATAR_DEFAULT_IMAGE = "robohash";
+      VENTOUX_WEBAPP_AVATAR_DEFAULT_IMAGE = "robohash";
       VENTOUX_WEBAPP_LANDING_PAGE_MESSAGE = ''
         # Hi there 👋!
 

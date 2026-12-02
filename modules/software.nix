@@ -110,8 +110,7 @@ with pkgs.lib;
               scala-cli
               silver-searcher
               visualvm
-              git-spice
-              git-branchless
+              ai-jail
             ];
           };
 

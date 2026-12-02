@@ -34,13 +34,17 @@
       url = "github:eikek/webact";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ai-jail = {
+      url = "github:akitaonrails/ai-jail/v3.7.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ventoux = {
       url = "git+https://codeberg.org/eikek/ventoux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = inputs@{ self, flake-parts, nixpkgs, nixos-hardware, agenix, dsc, ds4e, webact, ventoux, ... }:
+  outputs = inputs@{ self, flake-parts, nixpkgs, nixos-hardware, agenix, dsc, ds4e, webact, ai-jail, ventoux, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } ({ withSystem, ... }:
       let
         defaultSystem = "x86_64-linux";
@@ -65,6 +69,7 @@
           #dsc.overlays.default <- this makes dsc compile under 23.11 and not using nixpkgs from dsc flake
           (final: prev: {
             dsc = dsc.packages.${final.system}.default;
+            ai-jail = ai-jail.packages.${final.system}.default;
           })
           (final: prev: {
             vaultwarden-cli = inputs.vaultwarden-cli.packages.${final.system}.app-bin;

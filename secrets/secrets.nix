@@ -23,6 +23,6 @@ in
 
   "eike.age".publicKeys = systems ++ [ sshkeys.eike sshkeys.eike-nopw ];
 
-  "ventouxdemo-pg.age".publicKeys = [ machines.kalamos sshkeys.eike ];
   "ventouxdemo-serversecret.age".publicKeys = [ machines.kalamos sshkeys.eike ];
+  "ventoux-serversecret.age".publicKeys = [ machines.kalamos sshkeys.eike];
 }
