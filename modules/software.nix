@@ -108,7 +108,7 @@ with pkgs.lib;
               postgresql
               ripgrep
               scala-cli
-              silver-searcher
+              silver-searcher-ng
               visualvm
               ai-jail
             ];

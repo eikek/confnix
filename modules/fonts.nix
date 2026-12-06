@@ -21,7 +21,7 @@
       iosevka-bin
       source-code-pro
       terminus_font
-      ttf_bitstream_vera
+      ttf-bitstream-vera
       roboto-mono
       siji
       quivira

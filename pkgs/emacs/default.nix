@@ -238,7 +238,6 @@ let
           vue-mode
           vue-html-mode
           docker
-          docker-compose-mode
           dockerfile-mode
           impatient-mode
           purescript-mode

@@ -46,7 +46,6 @@ in
     initrd.luks.devices = {
       crootfs = {
         device = "/dev/nvme0n1p1";
-        preLVM = true;
       };
     };
     loader = {
