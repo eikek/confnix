@@ -1,8 +1,13 @@
 { config, pkgs, ... }:
 let
   sshkeys = import ../../secrets/ssh-keys.nix;
+  ventouxpkg = pkgs.ventoux.overrideAttrs (final: prev: {
+    src = pkgs.fetchurl {
+      url = "http://eknet.org/pkgs/ventoux-0.4.0-14-2a63837.zip";
+      sha256 = "0m3ll8mr7wg562x20ank4zw9jy9n2yhwqvbs791kj4s66amb60a0";
+    };
+  });
 in
-
 {
   users.users.ventoux = {
     name = "ventoux";
@@ -14,9 +19,8 @@ in
     openssh.authorizedKeys.keys =
       if builtins.hasAttr "eike" sshkeys then [ sshkeys.eike ] else [ ];
   };
-
-  networking.firewall = {
-    allowedTCPPorts = [ 8888 8181 ];
+  users.groups = {
+    "ventoux" = {};
   };
 
   age.secrets."ventouxdemo-serversecret" = {
@@ -27,10 +31,61 @@ in
     file = ../../secrets/ventoux-serversecret.age;
     owner = "ventoux";
   };
+  age.secrets."ventoux-invite" = {
+    file = ../../secrets/ventoux-invite.age;
+    owner = "ventoux";
+  };
+
+  services.ventoux = {
+    enable = true;
+    user = "ventoux";
+    package = ventouxpkg;
+    createUser = false;
+    createDb = true;
+    openFirewall = true;
+    settings = {
+      VENTOUX_BIND_HOST = "0.0.0.0";
+      VENTOUX_BIND_PORT = "8888";
+      VENTOUX_TASKS_RUNNER_ID = "main-runner";
+      VENTOUX_POSTGRES_HOST="/var/run/postgresql";
+      VENTOUX_POSTGRES_USER="ventoux";
+      VENTOUX_POSTGRES_DATABASE="ventoux";
+      VENTOUX_BASE_URI = "https://ventoux.fit";
+      VENTOUX_SERVER_SECRET_FILE = config.age.secrets."ventoux-serversecret".path;
+      VENTOUX_SIGNUP_MODE_FILE = config.age.secrets."ventoux-invite".path;
+      VENTOUX_WEBAPP_NAME = "Ventoux";
+      VENTOUX_TASKS_CONCURRENT="1";
+      VENTOUX_TIMEZONE="Europe/Berlin";
+      VENTOUX_WEBAPP_MAX_FILES_UPLOAD="50";
+
+      VENTOUX_LOGGING_FORMAT = "short";
+      VENTOUX_LOGGING_MIN_LEVEL = "Error";
+      VENTOUX_LOGGING_LEVELS_NAMES = "ventoux";
+      VENTOUX_LOGGING_LEVELS_VENTOUX = "Info";
+
+      VENTOUX_FEDERATION_ENABLED = "true";
+      VENTOUX_ACTPUB_ACTOR_LOOKUP_REQUIRE_SIGNATURE = "true";
+
+      VENTOUX_WEBAPP_AVATAR_DEFAULT_IMAGE = "monsterid";
+      VENTOUX_WEBAPP_LANDING_PAGE_MESSAGE = ''
+        # Welcome 👋
+
+        Ventoux is decentralized, so no matter where you create your
+        account, you'll be able to follow anyone on this server. This
+        instance is invite-only.
+
+        You can check <https://demo.ventoux.fit> for a demo site with open
+        registration. A good place to play around.
+        Or you can also [self-host](https://codeberg.org/eikek/ventoux/src/branch/main/docs/setup.md) it!
+      '';
+      VENTOUX_WEBAPP_LANDING_PAGE_MESSAGE_STYLE = "info";
+    };
+  };
 
   services.ventouxdemo = {
     enable = true;
     user = "ventouxdemo";
+    package = ventouxpkg;
     createDb = true;
     openFirewall = true;
     settings = {

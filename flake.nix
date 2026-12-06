@@ -83,8 +83,8 @@
         };
 
         moreModules = [
-#          ventoux.nixosModules.default
-          ((import (ventoux + "/nix/module.nix")) "ventouxdemo")
+          ventoux.nixosModules.default
+          (import (ventoux + "/nix/module.nix") "ventouxdemo")
         ];
 
         mkNixos = modules: nixpkgs.lib.nixosSystem {
