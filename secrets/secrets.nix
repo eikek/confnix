@@ -25,4 +25,5 @@ in
 
   "ventouxdemo-serversecret.age".publicKeys = [ machines.kalamos sshkeys.eike ];
   "ventoux-serversecret.age".publicKeys = [ machines.kalamos sshkeys.eike];
+  "ventoux-invite.age".publicKeys = [ machines.kalamos sshkeys.eike];
 }
