@@ -95,6 +95,9 @@ let
           embark-consult
           marginalia
           vertico
+          corfu
+          cape
+          kind-icon
           wgrep
 
           which-key
