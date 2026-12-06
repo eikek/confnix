@@ -131,16 +131,6 @@
             ./machines/kythira/configuration.nix
           ];
 
-          nixosConfigurations.kalamos = mkNixos [
-            ./machines/kalamos/configuration.nix
-            ./machines/kalamos/monitor-int.nix
-          ];
-
-          nixosConfigurations.kalamos-amd = mkNixos [
-            ./machines/kalamos/configuration.nix
-            ./machines/kalamos/monitor-int.nix
-          ];
-
           nixosConfigurations.poros = mkNixos [
             ./machines/poros/configuration.nix
             nixos-hardware.nixosModules.lenovo-thinkpad-x1-10th-gen
