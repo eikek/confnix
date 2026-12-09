@@ -15,6 +15,6 @@ in
     shell = pkgs.fish;
     openssh.authorizedKeys.keys =
       if builtins.hasAttr username sshkeys then [ sshkeys.${username} ] else [ ];
-    extraGroups = [ "wheel" "disk" "adm" "systemd-journal" "vboxusers" "adbusers" "networkmanager" "camera" "keys" "dialout" "video" "render" ];
+    extraGroups = [ "wheel" "disk" "adm" "systemd-journal" "vboxusers" "adbusers" "networkmanager" "camera" "keys" "dialout" "video" "render" "plugdev" ];
   };
 }

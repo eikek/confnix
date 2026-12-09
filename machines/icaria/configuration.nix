@@ -26,6 +26,7 @@ in
     ../../modules/redshift.nix
     ../../modules/region-neo.nix
     ../../modules/software.nix
+    ../../modules/usb.nix
     ../../modules/vbox-host.nix
     ../../modules/containers.nix
     ../../modules/xserver.nix
