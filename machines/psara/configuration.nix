@@ -36,7 +36,6 @@ in
     initrd.luks.devices = {
       crootfs = {
         device = "/dev/nvme0n1p1";
-        preLVM = true;
       };
     };
 
@@ -97,5 +96,5 @@ in
     sops
   ];
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
 }

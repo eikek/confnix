@@ -21,7 +21,7 @@
       };
     in
     [
-      texlive.combined.scheme-full
+      texliveSmall
     ];
 
 }
